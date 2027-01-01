@@ -17,6 +17,14 @@ def audit(f):
  if pending:err.append("last EXTINF has no media")
  return count,err
 if __name__=="__main__":
- try:n,e=audit(Path(sys.argv[1]));print("Entries:",n);print("\n".join(e) if e else "Playlist valid.")
- except Exception as x:print(x);raise SystemExit(2)
+ try:
+  n,e=audit(Path(sys.argv[1]))
+ except Exception as x:
+  print(x,file=sys.stderr)
+  raise SystemExit(2)
+ print("Entries:",n)
+ if e:
+  print("\n".join(e),file=sys.stderr)
+ else:
+  print("Playlist valid.")
  raise SystemExit(bool(e))
