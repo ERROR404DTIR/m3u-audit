@@ -12,7 +12,7 @@ def audit(f):
   elif s.startswith("#"):continue
   else:
    count+=1
-   if not re.match(r"^[a-z]+://",s,re.I) and not(f.parent/s).exists():err.append(f"{n}: missing {s}")
+   if not re.match(r"^[a-z]+://",s,re.I) and not(f.parent/s).is_file():err.append(f"{n}: missing {s}")
    pending=False
  if pending:err.append("last EXTINF has no media")
  return count,err
